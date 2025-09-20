@@ -1,0 +1,151 @@
+:root {
+  --bg: linear-gradient(135deg, #f5e9ff, #d6c3ff);
+  --card: rgba(255, 255, 255, 0.8);
+  --primary: #5e2b97;
+  --accent: #a84cd7;
+  --text: #2c2c2c;
+  --muted: #777;
+  --highlight: #fce96a;
+  --border: #e5d5f7;
+  --radius: 12px;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+main {
+  max-width: 960px;
+  margin: 2.5rem auto;
+  padding: 2.5rem;
+  background: var(--card);
+  backdrop-filter: blur(6px);
+  border-radius: var(--radius);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+}
+
+header h1 {
+  font-size: 2.2rem;
+  margin: 0;
+  color: var(--primary);
+}
+
+.subtitle {
+  font-size: 1rem;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+section {
+  margin-top: 2.5rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+#output .section {
+  margin-bottom: 2rem;
+}
+
+.section h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.8rem;
+  color: var(--primary);
+}
+
+.student,
+.course,
+.instructor {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: #fff;
+  margin-bottom: 0.8rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student:hover,
+.course:hover,
+.instructor:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(160, 100, 240, 0.1);
+}
+
+.student.highlight {
+  background-color: var(--highlight);
+  font-weight: bold;
+}
+
+.grid-output > .section {
+  margin-top: 2rem;
+}
+
+footer {
+  text-align: center;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  main {
+    padding: 1.2rem;
+    margin: 1rem;
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+  }
+}
+
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  z-index: -1;
+  opacity: 0.5;
+  filter: blur(80px);
+  animation: float 20s ease-in-out infinite alternate;
+}
+
+body::before {
+  width: 400px;
+  height: 400px;
+  background: #c698ff;
+  top: -100px;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+body::after {
+  width: 300px;
+  height: 300px;
+  background: #aef6ff;
+  bottom: -80px;
+  right: -80px;
+  animation-delay: 10s;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(50px, -30px) scale(1.1);
+  }
+  100% {
+    transform: translate(-40px, 60px) scale(0.95);
+  }
+}
